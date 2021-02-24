@@ -1,28 +1,25 @@
 SplashUp
-Описание реализуемого сервиса:
-В проекте реализовано:
-получение списка файлов и его загрузка с FTP с использованием FluentFTP и FluentScheduler.
-сохранение/получение списка файлов для последующей загрузки с FTP.
-приложение загружает данные по ФЗ-44 / ФЗ-223, и соответствующие справочники для последующей обработки
-обработка данных будет реализован на примере отдельных справочников (Сохранение справочников реализовано для 44ФЗ #4)
-Сборка и запуск:
-Для Windows: dotnet publish -c release -o publish Для Linux: dotnet publish -c release -o publishLinux -r linux-x64 or dotnet publish --framework netcoreapp3.1 --runtime linux-x64 -o publishLinux or dotnet publish -c release -r linux-x64 --self-contained -o publishLinux or dotnet publish .\DownLoaderZakupki.sln -c release -o publish -r linux-x64
 
-Для запуска приложения на Linux:
+Основные цели проекта:
+1) Реализация механизмов получения и агрегации открытых данных по ФЗ-44 / ФЗ-223 на основе ежедневных выгрузок ftp.zakupki.gov.ru
+2) Реализация простых механизмов поиска по данным полученным из открытых источников.
 
-chmod +x DownLoaderZakupki
-отредактировать appsettings.json и указать правильно секции: "BasePath" and "WorkPath" и подключение к серверу Postgres
-Пример конфигурации для Linux: appsettings.linux.json
-Для запуска приложения на Windows:
+На текущий момент в проекте реализованы следующие части:
+1) получение на регулярной основе списка файлов и его загрузка с FTP с использованием FluentFTP и FluentScheduler.
+2) загрузка данных справочной информации используемой в ЕИС
+3) Сохранение данных загруженных данных извещений и контрактов ведётся на основе моделей полученных из схем и альбомов zakupki.gov.ru 
+# zakupki.gov.ru
+zakupki.gov.ru
 
-отредактировать appsettings.json и указать правильно секции: "BasePath" and "WorkPath" и подключение к серверу Postgres
-Пример конфигурации для Windows: appsettings.json
-Для запуска приложения на Windows: dotnet DownLoaderZakupki.dll или запуск исполняемого файла DownLoaderZakupki.exe
-Файлы миграции отсутствуют в репозитории, для создания миграции отредактировать соответствующий кусок кода и выполнить:
+# Требования к информационному взаимодействию ЕИС с другими информационными системами
+[Требования к ЕИС](https://zakupki.gov.ru/epz/main/public/document/view.html?searchString=&sectionId=362)
 
-dotnet ef migrations add InitialCreate
-dotnet ef database update -v
-Установка .Net Core на Linux
-Ubuntu https://docs.microsoft.com/en-us/dotnet/core/install/linux-package-manager-ubuntu-1910
-Centos 7 https://docs.microsoft.com/en-us/dotnet/core/install/linux-package-manager-centos7
+# Форматы информационного взаимодействия по 223-ФЗ
+[Форматы 223-ФЗ](https://zakupki.gov.ru/epz/main/public/document/view.html?searchString=&sectionId=386)
+
+# Форматы информационного взаимодействия по 44-ФЗ
+[Форматы 44-ФЗ](https://zakupki.gov.ru/epz/main/public/document/view.html?searchString=&sectionId=432)
+
+При написании приложения использовался Язык C# и платформа .NET
+Приложение может быть портировано на Linux.
 ecuador splashdown
